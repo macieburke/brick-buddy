@@ -184,7 +184,39 @@ async function loadSets() {
   renderCollection();
 }
 
-function searchSets() {
+async function searchSets() {
+  const term = document.getElementById("search").value.trim();
+
+  if (!term) {
+    allSets = catalogSets;
+    renderSets(allSets);
+    return;
+  }
+
+  const area = document.getElementById("results");
+  area.innerHTML = "<p>Searching LEGO sets...</p>";
+
+  try {
+    const { data, error } = await db.functions.invoke("lego-search", {
+      body: { search: term }
+    });
+
+    if (error) throw error;
+
+    allSets = (data.results || []).map(item => ({
+      set_number: item.set_num,
+      name: item.name,
+      piece_count: item.num_parts,
+      image_url: item.set_img_url || "",
+      emoji: "🧱"
+    }));
+
+    renderSets(allSets);
+
+  } catch (error) {
+    area.innerHTML = `<p>Search error: ${escapeHTML(error.message)}</p>`;
+  }
+}
   const term = document.getElementById("search").value.trim().toLowerCase();
 
   if(!term) {
