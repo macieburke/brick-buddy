@@ -16,4 +16,39 @@
 <section class="card"><h2>How to use Brick Buddy</h2><ol class="steps"><li>Choose the LEGO set you own.</li><li>Browse alternate-build ideas and check their parts lists.</li><li>Pick a project and decide whether to build solo or with friends.</li><li>Keep track of missing pieces and your progress as you build.</li></ol></section>
 <p class="note"><strong>Prototype note:</strong> This is an early starter website. It links to external LEGO/community resources; it does not yet contain verified alternate-build instructions, automatic inventory matching, or working multiplayer.</p>
 <div class="footer">Brick Buddy · Independent fan project. LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this project.</div>
-</main></body></html>
+<section class="card" id="database-status">
+  <h2>🧱 Brick Buddy Database</h2>
+  <p id="connection-message">Connecting to Brick Buddy...</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://erqlxqglbmsdnuvlfyyr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Do-R5vfELznD70fGlIpqXw_9A9PXufl";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function testConnection() {
+  const message = document.getElementById("connection-message");
+
+  const { data, error } = await client
+    .from("lego_sets")
+    .select("id")
+    .limit(1);
+
+  if (error) {
+    message.textContent = "Connection issue: " + error.message;
+  } else {
+    message.textContent = "Connected successfully! Brick Buddy is online. 🧱";
+  }
+}
+
+testConnection();
+</script>
+</main>
+</body>
+</html>
