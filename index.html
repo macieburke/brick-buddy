@@ -202,8 +202,7 @@ async function searchSets() {
     });
 
     if (error) throw error;
-
-    allSets = (data.results || []).map(item => ({
+console.log("LEGO SEARCH RESPONSE:", data);    allSets = (data.results || []).map(item => ({
       set_number: item.set_num,
       name: item.name,
       piece_count: item.num_parts,
