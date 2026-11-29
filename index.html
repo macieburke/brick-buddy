@@ -102,86 +102,78 @@ LEGO® is a trademark of the LEGO Group.
 const SUPABASE_URL = "https://erqlxqglbmsdnuvlfyyr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Do-R5vfELznD70fGlIpqXw_9A9PXufl";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const starterSet = {
-  set_number:"31170",
-  name:"Wild Animals: Pink Flamingo",
-  piece_count:null,
-  image_url:"",
-  emoji:"🦩"
+  set_number: "31170",
+  name: "Wild Animals: Pink Flamingo",
+  piece_count: 288,
+  image_url: "",
+  emoji: "🦩"
 };
 
 let catalogSets = [starterSet];
-let catalogSets = [
- ...data,
- starterSet
-];
-
-allSets = catalogSets
-
+let allSets = [starterSet];
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  }[c]));
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 }
 
 function renderSets(sets) {
-  const area = document.getElementById("results");
+  const area = document.getElementById("results");
 
-  if (!sets.length) {
-    area.innerHTML = '<p>No sets found. Try another name or number!</p>';
-    return;
-  }
+  if (!sets.length) {
+    area.innerHTML = "<p>No LEGO sets found. Try another search!</p>";
+    return;
+  }
 
-  area.innerHTML = sets.map((set, index) => `
-    <article class="card">
-      <div class="art">
-        ${set.image_url
-          ? `<img src="${escapeHTML(set.image_url)}" alt="" style="max-height:130px;max-width:100%;object-fit:contain">`
-          : (set.emoji || "🧱")}
-      </div>
-      <h3>${escapeHTML(set.name)}</h3>
-<p class="muted">Set number: ${escapeHTML(set.set_number)}</p>
-<p class="muted">Pieces: ${set.piece_count ?? "Not listed"}</p>
-<button class="primary" onclick="saveSet(${index})">
- + Add to my collection
-</button>
-      ${set.set_number === "31170"
-        ? '<p><a href="https://www.lego.com/service/buildinginstructions/31170" target="_blank" rel="noopener">Official instructions ↗</a></p>'
-        : ""}
-    </article>
-  `).join("");
+  area.innerHTML = sets.map((set, index) => `
+    <article class="card">
+      <div class="art">
+        ${set.image_url
+          ? `<img src="${escapeHTML(set.image_url)}" alt="" style="max-height:130px;max-width:100%;object-fit:contain">`
+          : (set.emoji || "🧱")}
+      </div>
+      <h3>${escapeHTML(set.name)}</h3>
+      <p class="muted">Set number: ${escapeHTML(set.set_number)}</p>
+      <p class="muted">Pieces: ${set.piece_count ?? "Not listed"}</p>
+      <button class="primary" onclick="saveSet(${index})">
+        + Add to my collection
+      </button>
+      ${set.set_number === "31170"
+        ? '<p><a href="https://www.lego.com/service/buildinginstructions/31170" target="_blank" rel="noopener">Official instructions ↗</a></p>'
+        : ""}
+    </article>
+  `).join("");
 }
 
 async function loadSets() {
-  const status = document.getElementById("database-status");
+  const status = document.getElementById("database-status");
 
-  try {
-    const {data,error} = await db
-      .from("lego_sets")
-      .select("set_number,name,piece_count,image_url")
-      .limit(100);
+  try {
+    const { data, error } = await db
+      .from("lego_sets")
+      .select("set_number,name,piece_count,image_url")
+      .limit(100);
 
-    if(error) throw error;
+    if (error) throw error;
 
-    allSets = [
-      ...data,
-      starterSet
-    ];
+    catalogSets = [...(data || []), starterSet];
+    allSets = catalogSets;
 
-    status.textContent = "🟢 Brick Buddy is connected to its database!";
-  } catch(error) {
-    status.textContent = "Database connection issue: " + error.message;
-  }
+    status.textContent = "🟢 Brick Buddy is connected!";
+  } catch (error) {
+    status.textContent = "Database connection issue: " + error.message;
+  }
 
-  renderSets(allSets);
-  renderCollection();
+  renderSets(allSets);
+  renderCollection();
 }
 
 async function searchSets() {
@@ -202,7 +194,9 @@ async function searchSets() {
     });
 
     if (error) throw error;
-console.log("LEGO SEARCH RESPONSE:", data);    allSets = (data.results || []).map(item => ({
+    if (data.error) throw new Error(data.error);
+
+    allSets = (data.results || []).map(item => ({
       set_number: item.set_num,
       name: item.name,
       piece_count: item.num_parts,
@@ -213,81 +207,73 @@ console.log("LEGO SEARCH RESPONSE:", data);    allSets = (data.results || []).ma
     renderSets(allSets);
 
   } catch (error) {
-    area.innerHTML = `<p>Search error: ${escapeHTML(error.message)}</p>`;
+    area.innerHTML =
+      `<p>Search error: ${escapeHTML(error.message || "Please try again.")}</p>`;
   }
-}
-  const term = document.getElementById("search").value.trim().toLowerCase();
-
-  if(!term) {
-    renderSets(allSets);
-    return;
-  }
-
-  const matches = allSets.filter(set =>
-    set.name.toLowerCase().includes(term) ||
-    set.set_number.toLowerCase().includes(term)
-  );
-
-  renderSets(matches);
 }
 
 function getSaved() {
-  try {
-    return JSON.parse(localStorage.getItem("brickBuddyCollection") || "[]");
-  } catch {
-    return [];
-  }
+  try {
+    return JSON.parse(localStorage.getItem("brickBuddyCollection") || "[]");
+  } catch {
+    return [];
+  }
 }
 
 function saveSet(index) {
-  const set = allSets[index];
-  if(!set) return;
+  const set = allSets[index];
+  if (!set) return;
 
-  const saved = getSaved();
+  const saved = getSaved();
 
-  if(saved.some(item => item.set_number === set.set_number)) {
-    alert("This set is already in your collection!");
-    return;
-  }
+  if (saved.some(item => item.set_number === set.set_number)) {
+    alert("This set is already in your collection!");
+    return;
+  }
 
-  saved.push(set);
-  localStorage.setItem("brickBuddyCollection",JSON.stringify(saved));
+  saved.push(set);
+  localStorage.setItem("brickBuddyCollection", JSON.stringify(saved));
 
-  renderCollection();
-  alert("Added to your Brick Buddy collection! 🧱");
+  renderCollection();
+  alert("Added to your Brick Buddy collection! 🧱");
 }
 
 function renderCollection() {
-  const saved = getSaved();
-  const area = document.getElementById("saved");
+  const saved = getSaved();
+  const area = document.getElementById("saved");
 
-  if(!saved.length) {
-    area.innerHTML = '<p class="muted">Your collection is waiting for its first LEGO set!</p>';
-    return;
-  }
+  if (!saved.length) {
+    area.innerHTML =
+      '<p class="muted">Your collection is waiting for its first LEGO set!</p>';
+    return;
+  }
 
-  area.innerHTML = saved.map(set => `
-    <article class="card">
-      <div class="art">${set.emoji || "🧱"}</div>
-      <h3>${escapeHTML(set.name)}</h3>
-      <p class="muted">Set ${escapeHTML(set.set_number)}</p>
-      <button class="secondary" onclick="removeSet('${escapeHTML(set.set_number)}')">Remove</button>
-    </article>
-  `).join("");
+  area.innerHTML = saved.map(set => `
+    <article class="card">
+      <div class="art">${set.emoji || "🧱"}</div>
+      <h3>${escapeHTML(set.name)}</h3>
+      <p class="muted">Set ${escapeHTML(set.set_number)}</p>
+      <button class="secondary" onclick="removeSet('${escapeHTML(set.set_number)}')">
+        Remove
+      </button>
+    </article>
+  `).join("");
 }
 
 function removeSet(number) {
-  const saved = getSaved().filter(set => set.set_number !== number);
-  localStorage.setItem("brickBuddyCollection",JSON.stringify(saved));
-  renderCollection();
+  const saved = getSaved().filter(set => set.set_number !== number);
+  localStorage.setItem("brickBuddyCollection", JSON.stringify(saved));
+  renderCollection();
 }
 
 function showCollection() {
-  document.getElementById("collection").scrollIntoView({behavior:"smooth"});
+  document.getElementById("collection").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
 document.getElementById("search").addEventListener("keydown", event => {
-  if(event.key === "Enter") searchSets();
+  if (event.key === "Enter") searchSets();
 });
 
 loadSets();
