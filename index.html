@@ -115,7 +115,9 @@ const starterSet = {
   emoji:"🦩"
 };
 
+let catalogSets = [starterSet];
 let allSets = [starterSet];
+
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
