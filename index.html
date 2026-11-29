@@ -140,10 +140,11 @@ function renderSets(sets) {
           : (set.emoji || "🧱")}
       </div>
       <h3>${escapeHTML(set.name)}</h3>
-      <p class="muted">Set number: ${escapeHTML(set.set_number)}</p>
-      <button class="primary" onclick="saveSet(${index})">
-        + Add to my collection
-      </button>
+<p class="muted">Set number: ${escapeHTML(set.set_number)}</p>
+<p class="muted">Pieces: ${set.piece_count ?? "Not listed"}</p>
+<button class="primary" onclick="saveSet(${index})">
+ + Add to my collection
+</button>
       ${set.set_number === "31170"
         ? '<p><a href="https://www.lego.com/service/buildinginstructions/31170" target="_blank" rel="noopener">Official instructions ↗</a></p>'
         : ""}
