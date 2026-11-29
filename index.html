@@ -116,7 +116,12 @@ const starterSet = {
 };
 
 let catalogSets = [starterSet];
-let allSets = [starterSet];
+let catalogSets = [
+ ...data,
+ starterSet
+];
+
+allSets = catalogSets
 
 
 function escapeHTML(value) {
