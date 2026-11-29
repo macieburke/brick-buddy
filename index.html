@@ -1,54 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brick Buddy</title>
 <style>
-:root{--ink:#202536;--blue:#3157d5;--pale:#f3f5ff;--line:#e5e8f1}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#f8f9fc}.wrap{max-width:1000px;margin:auto;padding:24px}.hero{padding:42px 28px;border-radius:24px;background:linear-gradient(135deg,#e9efff,#fff0e9);border:1px solid var(--line)}h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;margin:0 0 12px}.tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.85rem}.hero p{max-width:650px;font-size:1.1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:22px 0}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px}.card h2{margin-top:0;font-size:1.2rem}.btn{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:10px 15px;border-radius:11px;font-weight:650;margin:4px 6px 4px 0}.btn.secondary{background:#eef1ff;color:#253d9a}.muted{color:#606a7c;font-size:.92rem}.note{background:#fff8e8;border:1px solid #f2dfb2;border-radius:14px;padding:14px}.steps{counter-reset:s}.steps li{margin:9px 0}.footer{padding:24px 0;color:#6b7280;font-size:.9rem}
-</style></head>
-<body><main class="wrap">
-<section class="hero"><span class="tag">A LEGO creativity companion</span><h1>Brick Buddy 🧱</h1><p>Explore LEGO sets, discover alternate-build inspiration, and plan creations with friends. Start with your set and build something new.</p><a class="btn" href="#start">Get started</a></section>
-<section id="start" class="grid">
-<article class="card"><h2>🦩 Your starter set</h2><p><strong>LEGO Creator 3-in-1 · 31170</strong><br>Wild Animals: Pink Flamingo</p><p class="muted">Use the official instructions and set information as your starting point.</p><a class="btn" href="https://www.lego.com/service/buildinginstructions/31170" target="_blank" rel="noopener">Official instructions</a></article>
-<article class="card"><h2>🔎 Find build inspiration</h2><p>Browse community-created alternate builds and ideas. Check each build's parts list and availability before starting.</p><a class="btn secondary" href="https://rebrickable.com/sets/31170-1/" target="_blank" rel="noopener">Explore Rebrickable</a><a class="btn secondary" href="https://www.mybricks.net/" target="_blank" rel="noopener">Explore MyBricks</a></article>
-<article class="card"><h2>👥 Build together</h2><p>Plan a shared creation by dividing it into sections, or let everyone make their own build while sharing progress.</p><p class="muted">Multiplayer rooms and live syncing are planned features, not active in this starter website yet.</p></article>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f3;color:#292b32;font-family:Arial,sans-serif}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;background:white}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#ef765e}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px 17px;font-weight:bold}
+.primary{background:#ef765e;color:white}
+.secondary{background:#eeeae2;color:#333}
+main{max-width:1050px;margin:auto;padding:30px 6%}
+.hero{background:#f7dfd5;border-radius:25px;padding:35px 25px;margin-bottom:28px}
+.hero h1{font-size:clamp(32px,7vw,52px);margin:12px 0}
+.hero p{line-height:1.6;max-width:550px}
+.search{display:flex;gap:8px;margin-top:22px;max-width:600px}
+input{min-width:0;flex:1;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+h2{margin-top:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:white;padding:18px;border-radius:19px;border:1px solid #eee9e1}
+.art{height:145px;border-radius:14px;display:grid;place-items:center;font-size:76px;background:#f5e9d9;margin-bottom:15px}
+.card h3{margin:8px 0}
+.muted{color:#777;font-size:14px;line-height:1.5}
+.card button{margin-top:10px}
+.section{margin-top:35px}
+.status{font-size:13px;color:#777;margin-top:30px}
+footer{text-align:center;padding:30px;color:#888;font-size:12px}
+#results{margin-top:18px}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">🧱 Brick <span>Buddy</span></div>
+  <button class="secondary" onclick="showCollection()">♡ My Builds</button>
+</header>
+
+<main>
+<section class="hero">
+  <div>YOUR LEGO ADVENTURE STARTS HERE</div>
+  <h1>Let's build something awesome.</h1>
+  <p>Discover new creations, explore alternative builds, and bring your LEGO collection to life.</p>
+
+  <div class="search">
+    <input id="search" placeholder="Search LEGO sets or set numbers...">
+    <button class="primary" onclick="searchSets()">Search</button>
+  </div>
 </section>
-<section class="card"><h2>How to use Brick Buddy</h2><ol class="steps"><li>Choose the LEGO set you own.</li><li>Browse alternate-build ideas and check their parts lists.</li><li>Pick a project and decide whether to build solo or with friends.</li><li>Keep track of missing pieces and your progress as you build.</li></ol></section>
-<p class="note"><strong>Prototype note:</strong> This is an early starter website. It links to external LEGO/community resources; it does not yet contain verified alternate-build instructions, automatic inventory matching, or working multiplayer.</p>
-<div class="footer">Brick Buddy · Independent fan project. LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this project.</div>
-<section class="card" id="database-status">
-  <h2>🧱 Brick Buddy Database</h2>
-  <p id="connection-message">Connecting to Brick Buddy...</p>
+
+<section>
+  <h2>✨ Explore Brick Buddy</h2>
+  <div class="grid">
+
+    <article class="card">
+      <div class="art">🦩</div>
+      <h3>Find Your Set</h3>
+      <p class="muted">Search your LEGO sets and discover what you can build.</p>
+      <button class="primary" onclick="document.getElementById('search').focus()">Find a set</button>
+    </article>
+
+    <article class="card">
+      <div class="art" style="background:#e4eddf">🏗️</div>
+      <h3>Alternative Builds</h3>
+      <p class="muted">Find inspiration for creating something completely different.</p>
+      <button class="secondary" onclick="document.getElementById('search').focus()">Explore sets</button>
+    </article>
+
+    <article class="card">
+      <div class="art" style="background:#e5e6f5">👥</div>
+      <h3>Build Together</h3>
+      <p class="muted">Our upcoming shared building rooms will let friends create together.</p>
+      <button class="secondary" disabled>Coming soon</button>
+    </article>
+
+  </div>
 </section>
+
+<section class="section">
+  <h2>🔥 Start with a LEGO set</h2>
+  <div id="results" class="grid"></div>
+</section>
+
+<section class="section" id="collection">
+  <h2>♡ My Collection</h2>
+  <div id="saved" class="grid"></div>
+</section>
+
+<div class="status" id="database-status">Connecting to Brick Buddy...</div>
+</main>
+
+<footer>
+Brick Buddy · Independent fan project.
+LEGO® is a trademark of the LEGO Group.
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL = "https://erqlxqglbmsdnuvlfyyr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Do-R5vfELznD70fGlIpqXw_9A9PXufl";
 
-const client = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
-async function testConnection() {
-  const message = document.getElementById("connection-message");
+const starterSet = {
+  set_number:"31170",
+  name:"Wild Animals: Pink Flamingo",
+  piece_count:null,
+  image_url:"",
+  emoji:"🦩"
+};
 
-  const { data, error } = await client
-    .from("lego_sets")
-    .select("id")
-    .limit(1);
+let allSets = [starterSet];
 
-  if (error) {
-    message.textContent = "Connection issue: " + error.message;
-  } else {
-    message.textContent = "Connected successfully! Brick Buddy is online. 🧱";
-  }
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
-testConnection();
+function renderSets(sets) {
+  const area = document.getElementById("results");
+
+  if (!sets.length) {
+    area.innerHTML = '<p>No sets found. Try another name or number!</p>';
+    return;
+  }
+
+  area.innerHTML = sets.map((set, index) => `
+    <article class="card">
+      <div class="art">
+        ${set.image_url
+          ? `<img src="${escapeHTML(set.image_url)}" alt="" style="max-height:130px;max-width:100%;object-fit:contain">`
+          : (set.emoji || "🧱")}
+      </div>
+      <h3>${escapeHTML(set.name)}</h3>
+      <p class="muted">Set number: ${escapeHTML(set.set_number)}</p>
+      <button class="primary" onclick="saveSet(${index})">
+        + Add to my collection
+      </button>
+      ${set.set_number === "31170"
+        ? '<p><a href="https://www.lego.com/service/buildinginstructions/31170" target="_blank" rel="noopener">Official instructions ↗</a></p>'
+        : ""}
+    </article>
+  `).join("");
+}
+
+async function loadSets() {
+  const status = document.getElementById("database-status");
+
+  try {
+    const {data,error} = await db
+      .from("lego_sets")
+      .select("set_number,name,piece_count,image_url")
+      .limit(100);
+
+    if(error) throw error;
+
+    allSets = [
+      ...data,
+      starterSet
+    ];
+
+    status.textContent = "🟢 Brick Buddy is connected to its database!";
+  } catch(error) {
+    status.textContent = "Database connection issue: " + error.message;
+  }
+
+  renderSets(allSets);
+  renderCollection();
+}
+
+function searchSets() {
+  const term = document.getElementById("search").value.trim().toLowerCase();
+
+  if(!term) {
+    renderSets(allSets);
+    return;
+  }
+
+  const matches = allSets.filter(set =>
+    set.name.toLowerCase().includes(term) ||
+    set.set_number.toLowerCase().includes(term)
+  );
+
+  renderSets(matches);
+}
+
+function getSaved() {
+  try {
+    return JSON.parse(localStorage.getItem("brickBuddyCollection") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveSet(index) {
+  const set = allSets[index];
+  if(!set) return;
+
+  const saved = getSaved();
+
+  if(saved.some(item => item.set_number === set.set_number)) {
+    alert("This set is already in your collection!");
+    return;
+  }
+
+  saved.push(set);
+  localStorage.setItem("brickBuddyCollection",JSON.stringify(saved));
+
+  renderCollection();
+  alert("Added to your Brick Buddy collection! 🧱");
+}
+
+function renderCollection() {
+  const saved = getSaved();
+  const area = document.getElementById("saved");
+
+  if(!saved.length) {
+    area.innerHTML = '<p class="muted">Your collection is waiting for its first LEGO set!</p>';
+    return;
+  }
+
+  area.innerHTML = saved.map(set => `
+    <article class="card">
+      <div class="art">${set.emoji || "🧱"}</div>
+      <h3>${escapeHTML(set.name)}</h3>
+      <p class="muted">Set ${escapeHTML(set.set_number)}</p>
+      <button class="secondary" onclick="removeSet('${escapeHTML(set.set_number)}')">Remove</button>
+    </article>
+  `).join("");
+}
+
+function removeSet(number) {
+  const saved = getSaved().filter(set => set.set_number !== number);
+  localStorage.setItem("brickBuddyCollection",JSON.stringify(saved));
+  renderCollection();
+}
+
+function showCollection() {
+  document.getElementById("collection").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("search").addEventListener("keydown", event => {
+  if(event.key === "Enter") searchSets();
+});
+
+loadSets();
 </script>
-</main>
 </body>
 </html>
